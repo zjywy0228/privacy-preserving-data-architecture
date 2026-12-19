@@ -62,8 +62,10 @@ jobs:
       - name: Validate NIST control-mapping CSV
         run: |
           python tools/validate_control_mapping.py \
-            --min-rows 46 \
+            --min-rows 46 --require-evidence-status \
             --report-json artifacts/nist-control-mapping-validation.json
+      - name: Check dashboard mapping JSON
+        run: python tools/build_nist_json.py --check
       - name: Upload control-mapping validation report
         if: always()
         uses: actions/upload-artifact@v4

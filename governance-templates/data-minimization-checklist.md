@@ -72,3 +72,17 @@ Before sharing any result derived from sensitive data:
 - GDPR Article 5(1)(c) — Data Minimisation
 - NIST Privacy Framework Core — CT.DM (Data Management)
 - HHS Office for Civil Rights — Guidance on Minimum Necessary Standard
+
+## Evidence record
+
+Complete one row per review and keep it with the study's approval records.
+
+| Field | Entry |
+|---|---|
+| Artifact reviewed (file, version, or commit) | |
+| Reviewer role | |
+| Decision (approve, approve with changes, reject) | |
+| Reason for the decision | |
+| Date (YYYY-MM-DD) | |
+| Where this record is retained | |
+| Retention period | |

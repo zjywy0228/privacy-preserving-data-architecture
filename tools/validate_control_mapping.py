@@ -57,7 +57,9 @@ KNOWN_MODULES: set[str] = {
     "architectures",
 }
 
-DEFAULT_CSV = Path(__file__).parent.parent / "docs" / "compliance" / "nist-control-mapping.csv"
+EVIDENCE_STATUSES = {"tested", "implemented", "design", "planned"}
+REPO_ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_CSV = REPO_ROOT / "docs" / "compliance" / "nist-control-mapping.csv"
 DEFAULT_MIN_ROWS = 30
 
 
@@ -130,7 +132,9 @@ def write_json_report(
     )
 
 
-def validate(csv_path: Path, min_rows: int = DEFAULT_MIN_ROWS) -> ValidationResult:
+def validate(
+    csv_path: Path, min_rows: int = DEFAULT_MIN_ROWS, require_evidence: bool = False
+) -> ValidationResult:
     """Validate the NIST control-mapping CSV.  Returns a ValidationResult."""
     result = ValidationResult()
 
@@ -149,6 +153,15 @@ def validate(csv_path: Path, min_rows: int = DEFAULT_MIN_ROWS) -> ValidationResu
         if missing:
             result.errors.append(
                 ValidationError(0, "header", "", f"Missing required columns: {sorted(missing)}")
+            )
+            return result
+
+        has_evidence = {"evidence_status", "evidence_path"} <= actual_cols
+        if require_evidence and not has_evidence:
+            result.errors.append(
+                ValidationError(
+                    0, "header", "", "Missing evidence_status and evidence_path columns"
+                )
             )
             return result
 
@@ -178,6 +191,51 @@ def validate(csv_path: Path, min_rows: int = DEFAULT_MIN_ROWS) -> ValidationResu
                     f"Row {idx}: unknown module {module!r} — add to KNOWN_MODULES if intentional"
                 )
 
+            if has_evidence:
+                status = (row.get("evidence_status") or "").strip()
+                evidence = (row.get("evidence_path") or "").strip()
+                if status not in EVIDENCE_STATUSES:
+                    result.errors.append(
+                        ValidationError(
+                            idx,
+                            "evidence_status",
+                            status,
+                            f"Unknown evidence status; expected one of {sorted(EVIDENCE_STATUSES)}",
+                        )
+                    )
+                if not evidence and status != "planned":
+                    result.errors.append(
+                        ValidationError(
+                            idx,
+                            "evidence_path",
+                            evidence,
+                            "evidence_path is required unless evidence_status is planned",
+                        )
+                    )
+                if evidence:
+                    path = (REPO_ROOT / evidence).resolve()
+                    if not path.is_relative_to(REPO_ROOT) or not path.is_file():
+                        result.errors.append(
+                            ValidationError(
+                                idx,
+                                "evidence_path",
+                                evidence,
+                                "evidence_path does not exist in repository",
+                            )
+                        )
+                    if status == "tested" and (
+                        not evidence.startswith("tests/")
+                        or not path.is_relative_to(REPO_ROOT / "tests")
+                    ):
+                        result.errors.append(
+                            ValidationError(
+                                idx,
+                                "evidence_path",
+                                evidence,
+                                "tested rows must point to a file under tests/",
+                            )
+                        )
+
     if result.row_count < min_rows:
         result.errors.append(
             ValidationError(
@@ -199,6 +257,11 @@ def validate(csv_path: Path, min_rows: int = DEFAULT_MIN_ROWS) -> ValidationResu
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description="Validate the NIST control-mapping CSV schema and control-ID patterns."
+    )
+    parser.add_argument(
+        "--require-evidence-status",
+        action="store_true",
+        help="Require evidence_status and evidence_path on every row",
     )
     parser.add_argument(
         "--csv",
@@ -230,7 +293,9 @@ def _build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = _build_parser().parse_args(argv)
-    result = validate(args.csv, min_rows=args.min_rows)
+    result = validate(
+        args.csv, min_rows=args.min_rows, require_evidence=args.require_evidence_status
+    )
     if args.report_json is not None:
         write_json_report(result, args.csv, args.min_rows, args.report_json)
 

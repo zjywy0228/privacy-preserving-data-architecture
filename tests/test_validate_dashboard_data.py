@@ -15,6 +15,7 @@ from validate_dashboard_data import (  # noqa: E402
     validate_benchmark,
     validate_directory,
     validate_leakage,
+    validate_nist,
 )
 
 
@@ -170,3 +171,27 @@ def test_main_passes_on_valid_files(tmp_path: Path) -> None:
 
     exit_code = main(["--data-dir", str(tmp_path)])
     assert exit_code == 0
+
+
+def _nist_row() -> dict[str, str]:
+    return dict(
+        pattern="Synthetic",
+        module="example",
+        nist_ai_rmf="MAP-1.1",
+        nist_pf="ID.IM-P1",
+        nist_csf_2="ID.AM-01",
+        evidence_status="design",
+        evidence_path="README.md",
+    )
+
+
+def test_nist_item_missing_key_is_rejected() -> None:
+    row = _nist_row()
+    del row["evidence_path"]
+    assert any("evidence_path" in error for error in validate_nist([row]))
+
+
+def test_nist_unknown_status_is_rejected() -> None:
+    row = _nist_row()
+    row["evidence_status"] = "verified"
+    assert any("evidence_status" in error for error in validate_nist([row]))

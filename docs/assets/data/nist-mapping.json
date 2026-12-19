@@ -1,17 +1,416 @@
 [
-  {"pattern": "FHE feature extraction", "module": "fhe-feature-extraction", "nist_ai_rmf": "MANAGE-2.2", "nist_pf": "PR.DS-P4", "nist_csf_2": "PR.DS-01"},
-  {"pattern": "FHE feature extraction", "module": "fhe-feature-extraction", "nist_ai_rmf": "GOVERN-1.1", "nist_pf": "PR.PO-P1", "nist_csf_2": "PR.DS-01"},
-  {"pattern": "FHE — raw-data exposure prevention", "module": "fhe-feature-extraction", "nist_ai_rmf": "MAP-2.3", "nist_pf": "PR.DS-P5", "nist_csf_2": "PR.DS-01"},
-  {"pattern": "DP training wrapper", "module": "dp-llm-training", "nist_ai_rmf": "MEASURE-2.5", "nist_pf": "PR.PO-P3", "nist_csf_2": "PR.DS-01"},
-  {"pattern": "DP training wrapper", "module": "dp-llm-training", "nist_ai_rmf": "MEASURE-2.10", "nist_pf": "CT.PO-P3", "nist_csf_2": "PR.DS-01"},
-  {"pattern": "DP — membership inference mitigation", "module": "dp-llm-training", "nist_ai_rmf": "MEASURE-2.5", "nist_pf": "PR.PO-P4", "nist_csf_2": "PR.DS-01"},
-  {"pattern": "LLM leakage assessment", "module": "llm-leakage-assessment", "nist_ai_rmf": "MAP-1.1", "nist_pf": "ID.DE-P2", "nist_csf_2": "ID.RA-01"},
-  {"pattern": "LLM leakage assessment", "module": "llm-leakage-assessment", "nist_ai_rmf": "MAP-2.2", "nist_pf": "ID.RA-P2", "nist_csf_2": "ID.RA-03"},
-  {"pattern": "LLM threat taxonomy", "module": "llm-leakage-assessment", "nist_ai_rmf": "MAP-2.2", "nist_pf": "ID.RA-P3", "nist_csf_2": "ID.RA-05"},
-  {"pattern": "LLM — prompt injection", "module": "llm-leakage-assessment", "nist_ai_rmf": "MEASURE-2.6", "nist_pf": "ID.DE-P3", "nist_csf_2": "RS.AN-03"},
-  {"pattern": "LLM — training-data extraction", "module": "llm-leakage-assessment", "nist_ai_rmf": "MEASURE-2.7", "nist_pf": "PR.PO-P4", "nist_csf_2": "PR.DS-01"},
-  {"pattern": "Data minimization checklist", "module": "governance-templates", "nist_ai_rmf": "GOVERN-1.4", "nist_pf": "PR.PO-P1", "nist_csf_2": "PR.DS-01"},
-  {"pattern": "Audit log template", "module": "governance-templates", "nist_ai_rmf": "GOVERN-1.4", "nist_pf": "GV.PO-P1", "nist_csf_2": "ID.AM-01"},
-  {"pattern": "Pre-export output review", "module": "governance-templates", "nist_ai_rmf": "MANAGE-3.1", "nist_pf": "PR.PO-P2", "nist_csf_2": "PR.DS-10"},
-  {"pattern": "Biomedical reference architecture", "module": "architectures", "nist_ai_rmf": "GOVERN-1.1, MAP-2.3", "nist_pf": "CT.PO-P3, PR.PO-P5", "nist_csf_2": "PR.DS-01"}
+  {
+    "pattern": "FHE feature extraction — encrypt at source",
+    "module": "fhe-feature-extraction",
+    "nist_ai_rmf": "GOVERN-1.1",
+    "nist_pf": "PR.PO-P1",
+    "nist_csf_2": "PR.DS-01",
+    "evidence_status": "tested",
+    "evidence_path": "tests/test_fhe_split_roles.py"
+  },
+  {
+    "pattern": "FHE feature extraction — ciphertext computation",
+    "module": "fhe-feature-extraction",
+    "nist_ai_rmf": "MANAGE-2.2",
+    "nist_pf": "PR.DS-P4",
+    "nist_csf_2": "PR.DS-01",
+    "evidence_status": "tested",
+    "evidence_path": "tests/test_fhe_split_roles.py"
+  },
+  {
+    "pattern": "FHE feature extraction — output minimization",
+    "module": "fhe-feature-extraction",
+    "nist_ai_rmf": "MAP-2.3",
+    "nist_pf": "PR.DS-P5",
+    "nist_csf_2": "PR.DS-10",
+    "evidence_status": "tested",
+    "evidence_path": "tests/test_fhe_pipeline.py"
+  },
+  {
+    "pattern": "FHE feature extraction — audit trail",
+    "module": "fhe-feature-extraction",
+    "nist_ai_rmf": "GOVERN-1.4",
+    "nist_pf": "GV.PO-P1",
+    "nist_csf_2": "ID.AM-01",
+    "evidence_status": "tested",
+    "evidence_path": "tests/test_fhe_pipeline.py"
+  },
+  {
+    "pattern": "FHE feature extraction — NIST AML: data-exposure (Sec 4.1)",
+    "module": "fhe-feature-extraction",
+    "nist_ai_rmf": "MEASURE-2.8",
+    "nist_pf": "PR.DS-P4",
+    "nist_csf_2": "PR.DS-01",
+    "evidence_status": "design",
+    "evidence_path": "docs/threat-models/fhe-feature-extraction.md"
+  },
+  {
+    "pattern": "FHE feature extraction — key management",
+    "module": "fhe-feature-extraction",
+    "nist_ai_rmf": "MANAGE-1.3",
+    "nist_pf": "CT.PO-P3",
+    "nist_csf_2": "PR.PS-01",
+    "evidence_status": "tested",
+    "evidence_path": "tests/test_fhe_split_roles.py"
+  },
+  {
+    "pattern": "FHE benchmark — performance characterisation",
+    "module": "fhe-feature-extraction",
+    "nist_ai_rmf": "MEASURE-1.1",
+    "nist_pf": "ID.IM-P2",
+    "nist_csf_2": "ID.RA-05",
+    "evidence_status": "tested",
+    "evidence_path": "tests/test_run_benchmark.py"
+  },
+  {
+    "pattern": "DP training wrapper — gradient clipping",
+    "module": "dp-llm-training",
+    "nist_ai_rmf": "MEASURE-2.5",
+    "nist_pf": "PR.PO-P3",
+    "nist_csf_2": "PR.DS-01",
+    "evidence_status": "tested",
+    "evidence_path": "tests/test_private_training.py"
+  },
+  {
+    "pattern": "DP training wrapper — Gaussian noise injection",
+    "module": "dp-llm-training",
+    "nist_ai_rmf": "MEASURE-2.10",
+    "nist_pf": "CT.PO-P3",
+    "nist_csf_2": "PR.DS-01",
+    "evidence_status": "tested",
+    "evidence_path": "tests/test_private_training.py"
+  },
+  {
+    "pattern": "DP training wrapper — RDP epsilon accounting",
+    "module": "dp-llm-training",
+    "nist_ai_rmf": "MEASURE-2.5",
+    "nist_pf": "PR.PO-P4",
+    "nist_csf_2": "ID.RA-03",
+    "evidence_status": "tested",
+    "evidence_path": "tests/test_dp_trainer.py"
+  },
+  {
+    "pattern": "DP training wrapper — budget enforcement",
+    "module": "dp-llm-training",
+    "nist_ai_rmf": "MANAGE-2.4",
+    "nist_pf": "GV.PO-P1",
+    "nist_csf_2": "PR.DS-01",
+    "evidence_status": "tested",
+    "evidence_path": "tests/test_private_training.py"
+  },
+  {
+    "pattern": "DP training wrapper — membership-inference mitigation",
+    "module": "dp-llm-training",
+    "nist_ai_rmf": "MEASURE-2.7",
+    "nist_pf": "PR.PO-P4",
+    "nist_csf_2": "PR.DS-01",
+    "evidence_status": "design",
+    "evidence_path": "docs/threat-models/dp-llm-training.md"
+  },
+  {
+    "pattern": "DP training wrapper — training-data extraction mitigation",
+    "module": "dp-llm-training",
+    "nist_ai_rmf": "MEASURE-2.7",
+    "nist_pf": "PR.PO-P4",
+    "nist_csf_2": "PR.DS-01",
+    "evidence_status": "design",
+    "evidence_path": "docs/threat-models/dp-llm-training.md"
+  },
+  {
+    "pattern": "DP budget accountant — per-epoch JSON audit log",
+    "module": "dp-llm-training",
+    "nist_ai_rmf": "GOVERN-1.4",
+    "nist_pf": "GV.PO-P1",
+    "nist_csf_2": "ID.AM-01",
+    "evidence_status": "tested",
+    "evidence_path": "tests/test_budget_accountant.py"
+  },
+  {
+    "pattern": "DP budget accountant — noise-multiplier search",
+    "module": "dp-llm-training",
+    "nist_ai_rmf": "MEASURE-2.10",
+    "nist_pf": "CT.PO-P3",
+    "nist_csf_2": "ID.RA-05",
+    "evidence_status": "tested",
+    "evidence_path": "tests/test_dp_trainer.py"
+  },
+  {
+    "pattern": "LLM leakage — threat taxonomy v2",
+    "module": "llm-leakage-assessment",
+    "nist_ai_rmf": "MAP-2.2",
+    "nist_pf": "ID.RA-P3",
+    "nist_csf_2": "ID.RA-05",
+    "evidence_status": "design",
+    "evidence_path": "llm-leakage-assessment/threat-taxonomy.md"
+  },
+  {
+    "pattern": "LLM leakage — risk assessment workflow",
+    "module": "llm-leakage-assessment",
+    "nist_ai_rmf": "MAP-1.1",
+    "nist_pf": "ID.DE-P2",
+    "nist_csf_2": "ID.RA-01",
+    "evidence_status": "tested",
+    "evidence_path": "tests/test_assessment_runner.py"
+  },
+  {
+    "pattern": "LLM leakage — prompt injection detection",
+    "module": "llm-leakage-assessment",
+    "nist_ai_rmf": "MEASURE-2.6",
+    "nist_pf": "ID.DE-P3",
+    "nist_csf_2": "RS.AN-03",
+    "evidence_status": "tested",
+    "evidence_path": "tests/test_assessment_runner.py"
+  },
+  {
+    "pattern": "LLM leakage — indirect injection detection",
+    "module": "llm-leakage-assessment",
+    "nist_ai_rmf": "MEASURE-2.6",
+    "nist_pf": "ID.DE-P3",
+    "nist_csf_2": "RS.AN-03",
+    "evidence_status": "tested",
+    "evidence_path": "tests/test_assessment_runner.py"
+  },
+  {
+    "pattern": "LLM leakage — training-data extraction detection",
+    "module": "llm-leakage-assessment",
+    "nist_ai_rmf": "MEASURE-2.7",
+    "nist_pf": "PR.PO-P4",
+    "nist_csf_2": "PR.DS-01",
+    "evidence_status": "tested",
+    "evidence_path": "tests/test_assessment_runner.py"
+  },
+  {
+    "pattern": "LLM leakage — system-prompt extraction detection",
+    "module": "llm-leakage-assessment",
+    "nist_ai_rmf": "MEASURE-2.6",
+    "nist_pf": "PR.PO-P2",
+    "nist_csf_2": "PR.DS-01",
+    "evidence_status": "tested",
+    "evidence_path": "tests/test_assessment_runner.py"
+  },
+  {
+    "pattern": "LLM leakage — log-capture leakage detection",
+    "module": "llm-leakage-assessment",
+    "nist_ai_rmf": "MEASURE-2.8",
+    "nist_pf": "PR.PO-P4",
+    "nist_csf_2": "PR.DS-01",
+    "evidence_status": "tested",
+    "evidence_path": "tests/test_assessment_runner.py"
+  },
+  {
+    "pattern": "LLM leakage — embedding inversion detection",
+    "module": "llm-leakage-assessment",
+    "nist_ai_rmf": "MEASURE-2.9",
+    "nist_pf": "PR.DS-P4",
+    "nist_csf_2": "PR.DS-01",
+    "evidence_status": "tested",
+    "evidence_path": "tests/test_assessment_runner.py"
+  },
+  {
+    "pattern": "LLM leakage — membership inference detection",
+    "module": "llm-leakage-assessment",
+    "nist_ai_rmf": "MEASURE-2.7",
+    "nist_pf": "PR.PO-P4",
+    "nist_csf_2": "ID.RA-03",
+    "evidence_status": "tested",
+    "evidence_path": "tests/test_assessment_runner.py"
+  },
+  {
+    "pattern": "LLM leakage — MockModel baseline",
+    "module": "llm-leakage-assessment",
+    "nist_ai_rmf": "MAP-1.1",
+    "nist_pf": "ID.DE-P2",
+    "nist_csf_2": "ID.RA-01",
+    "evidence_status": "tested",
+    "evidence_path": "tests/test_assessment_runner.py"
+  },
+  {
+    "pattern": "Data minimization checklist",
+    "module": "governance-templates",
+    "nist_ai_rmf": "GOVERN-1.4",
+    "nist_pf": "PR.PO-P1",
+    "nist_csf_2": "PR.DS-01",
+    "evidence_status": "design",
+    "evidence_path": "governance-templates/data-minimization-checklist.md"
+  },
+  {
+    "pattern": "Pre-export output review",
+    "module": "governance-templates",
+    "nist_ai_rmf": "MANAGE-3.1",
+    "nist_pf": "PR.PO-P2",
+    "nist_csf_2": "PR.DS-10",
+    "evidence_status": "design",
+    "evidence_path": "governance-templates/pre-export-output-review-checklist.md"
+  },
+  {
+    "pattern": "Audit log template — data-access record",
+    "module": "governance-templates",
+    "nist_ai_rmf": "GOVERN-1.4",
+    "nist_pf": "GV.PO-P1",
+    "nist_csf_2": "ID.AM-01",
+    "evidence_status": "design",
+    "evidence_path": "governance-templates/data-access-control-policy-template.md"
+  },
+  {
+    "pattern": "Audit log template — retention policy",
+    "module": "governance-templates",
+    "nist_ai_rmf": "GOVERN-6.1",
+    "nist_pf": "GV.PO-P1",
+    "nist_csf_2": "GV.SC-06",
+    "evidence_status": "design",
+    "evidence_path": "governance-templates/data-access-control-policy-template.md"
+  },
+  {
+    "pattern": "IRB-readiness annotation",
+    "module": "governance-templates",
+    "nist_ai_rmf": "MAP-5.1",
+    "nist_pf": "GV.MT-P1",
+    "nist_csf_2": "GV.RR-02",
+    "evidence_status": "design",
+    "evidence_path": "governance-templates/irb-amendment-template.md"
+  },
+  {
+    "pattern": "Biomedical reference architecture — four-layer design",
+    "module": "architectures",
+    "nist_ai_rmf": "GOVERN-1.1",
+    "nist_pf": "CT.PO-P3",
+    "nist_csf_2": "PR.DS-01",
+    "evidence_status": "design",
+    "evidence_path": "architectures/biomedical-reference-architecture.md"
+  },
+  {
+    "pattern": "Biomedical arch — GDPR/Patientdatalag alignment",
+    "module": "architectures",
+    "nist_ai_rmf": "MAP-2.3",
+    "nist_pf": "PR.DS-P5",
+    "nist_csf_2": "GV.SC-07",
+    "evidence_status": "design",
+    "evidence_path": "architectures/biomedical-reference-architecture.md"
+  },
+  {
+    "pattern": "Biomedical arch — Nature Aging workflow anchor",
+    "module": "architectures",
+    "nist_ai_rmf": "GOVERN-1.1",
+    "nist_pf": "GV.MT-P1",
+    "nist_csf_2": "ID.AM-03",
+    "evidence_status": "design",
+    "evidence_path": "architectures/biomedical-reference-architecture.md"
+  },
+  {
+    "pattern": "Biomedical arch — Scientific Reports workflow anchor",
+    "module": "architectures",
+    "nist_ai_rmf": "GOVERN-1.1",
+    "nist_pf": "GV.MT-P1",
+    "nist_csf_2": "ID.AM-03",
+    "evidence_status": "design",
+    "evidence_path": "architectures/biomedical-reference-architecture.md"
+  },
+  {
+    "pattern": "Biomedical arch — de-identification layer",
+    "module": "architectures",
+    "nist_ai_rmf": "MAP-2.3",
+    "nist_pf": "PR.DS-P5",
+    "nist_csf_2": "PR.DS-01",
+    "evidence_status": "design",
+    "evidence_path": "architectures/biomedical-reference-architecture.md"
+  },
+  {
+    "pattern": "Biomedical arch — controlled-access output gate",
+    "module": "architectures",
+    "nist_ai_rmf": "MANAGE-3.1",
+    "nist_pf": "PR.PO-P2",
+    "nist_csf_2": "PR.DS-10",
+    "evidence_status": "design",
+    "evidence_path": "architectures/biomedical-reference-architecture.md"
+  },
+  {
+    "pattern": "Biomedical arch — NIST AI RMF GOVERN",
+    "module": "architectures",
+    "nist_ai_rmf": "GOVERN-1.1",
+    "nist_pf": "GV.PO-P1",
+    "nist_csf_2": "GV.OC-02",
+    "evidence_status": "design",
+    "evidence_path": "architectures/biomedical-reference-architecture.md"
+  },
+  {
+    "pattern": "Biomedical arch — NIST AI RMF MAP",
+    "module": "architectures",
+    "nist_ai_rmf": "MAP-2.3",
+    "nist_pf": "ID.DE-P2",
+    "nist_csf_2": "ID.RA-01",
+    "evidence_status": "design",
+    "evidence_path": "architectures/biomedical-reference-architecture.md"
+  },
+  {
+    "pattern": "Biomedical arch — NIST AI RMF MEASURE",
+    "module": "architectures",
+    "nist_ai_rmf": "MEASURE-2.5",
+    "nist_pf": "PR.PO-P3",
+    "nist_csf_2": "PR.DS-01",
+    "evidence_status": "design",
+    "evidence_path": "architectures/biomedical-reference-architecture.md"
+  },
+  {
+    "pattern": "Biomedical arch — NIST AI RMF MANAGE",
+    "module": "architectures",
+    "nist_ai_rmf": "MANAGE-2.2",
+    "nist_pf": "PR.DS-P4",
+    "nist_csf_2": "PR.DS-01",
+    "evidence_status": "design",
+    "evidence_path": "architectures/biomedical-reference-architecture.md"
+  },
+  {
+    "pattern": "Federated FHE — opaque ciphertext processing",
+    "module": "fhe-feature-extraction/federated",
+    "nist_ai_rmf": "MANAGE-2.2",
+    "nist_pf": "CT.DP-P1",
+    "nist_csf_2": "PR.DS-01",
+    "evidence_status": "tested",
+    "evidence_path": "tests/test_federated_fhe.py"
+  },
+  {
+    "pattern": "Federated FHE — decentralized local-update boundary",
+    "module": "fhe-feature-extraction/federated",
+    "nist_ai_rmf": "MAP-2.3",
+    "nist_pf": "CT.DP-P3",
+    "nist_csf_2": "PR.DS-10",
+    "evidence_status": "tested",
+    "evidence_path": "tests/test_federated_fhe.py"
+  },
+  {
+    "pattern": "Federated FHE — authorized-client allowlist",
+    "module": "fhe-feature-extraction/federated",
+    "nist_ai_rmf": "MANAGE-1.3",
+    "nist_pf": "PR.AA-P5",
+    "nist_csf_2": "PR.AA-05",
+    "evidence_status": "tested",
+    "evidence_path": "tests/test_federated_fhe.py"
+  },
+  {
+    "pattern": "Federated FHE — round and duplicate controls",
+    "module": "fhe-feature-extraction/federated",
+    "nist_ai_rmf": "MEASURE-2.5",
+    "nist_pf": "CT.DM-P10",
+    "nist_csf_2": "PR.DS-10",
+    "evidence_status": "tested",
+    "evidence_path": "tests/test_federated_fhe.py"
+  },
+  {
+    "pattern": "Federated FHE — data-minimized receipt log",
+    "module": "fhe-feature-extraction/federated",
+    "nist_ai_rmf": "GOVERN-1.4",
+    "nist_pf": "CT.DM-P9",
+    "nist_csf_2": "ID.AM-01",
+    "evidence_status": "tested",
+    "evidence_path": "tests/test_federated_fhe.py"
+  },
+  {
+    "pattern": "Federated FHE — typed ciphertext transport envelope",
+    "module": "fhe-feature-extraction/federated",
+    "nist_ai_rmf": "GOVERN-1.1",
+    "nist_pf": "CT.DM-P6",
+    "nist_csf_2": "PR.DS-02",
+    "evidence_status": "tested",
+    "evidence_path": "tests/test_federated_fhe.py"
+  }
 ]
