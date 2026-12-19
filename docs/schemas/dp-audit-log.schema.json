@@ -42,6 +42,59 @@
           "type": "number",
           "exclusiveMinimum": 0,
           "maximum": 1
+        },
+        "training_mode": {
+          "type": "string",
+          "enum": [
+            "private",
+            "simulation",
+            "unspecified"
+          ],
+          "description": "Identifies the training mode used for this run."
+        },
+        "accounting_source": {
+          "type": "string",
+          "enum": [
+            "opacus-rdp",
+            "analytical-estimate"
+          ],
+          "description": "Identifies the accountant that computed epsilon."
+        },
+        "max_grad_norm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "The clipping threshold limits each per-sample gradient norm."
+        },
+        "dataset": {
+          "type": "object",
+          "description": "Describes the dataset used for the run."
+        },
+        "provenance": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "Records the run environment and source when available."
+        }
+      },
+      "if": {
+        "required": [
+          "training_mode"
+        ],
+        "properties": {
+          "training_mode": {
+            "const": "private"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "accounting_source"
+        ],
+        "properties": {
+          "accounting_source": {
+            "const": "opacus-rdp"
+          }
         }
       }
     },

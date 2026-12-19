@@ -25,6 +25,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Audit logs now record training mode and accounting source. Private logs require Opacus RDP accounting.
+
 - Rewrote the FHE benchmark runner to time cleartext and encrypted feature extraction on identical inputs, report medians with provenance, and generate the results table and dashboard data from one run.
 
 - Described the FHE, DP, leakage, and governance modules on the dashboard by
