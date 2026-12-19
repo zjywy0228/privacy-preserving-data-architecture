@@ -22,6 +22,8 @@ from validate_audit_log import ValidationResult, validate_log  # noqa: E402
 # ---------------------------------------------------------------------------
 
 _GOOD_META = {
+    "training_mode": "simulation",
+    "accounting_source": "analytical-estimate",
     "target_epsilon": 3.0,
     "target_delta": 1e-5,
     "noise_multiplier": 1.1,
@@ -267,6 +269,48 @@ class TestValidationResult(unittest.TestCase):
     def test_warning_format(self) -> None:
         r = ValidationResult(path="audit.json", passed=True, warnings=["heads up"])
         self.assertIn("WARNING", str(r))
+
+
+class TestTrainingProvenance(unittest.TestCase):
+    def setUp(self) -> None:
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.data = _good_log(1)
+        self.folder = directory.name
+
+    def _check(self, strict=False):
+        return validate_log(_write_log(self.data, self.folder), strict=strict)
+
+    def test_private_log_with_opacus_accounting_passes(self):
+        self.data["metadata"].update(training_mode="private", accounting_source="opacus-rdp")
+        self.assertTrue(self._check().passed)
+
+    def test_private_log_with_estimate_accounting_fails(self):
+        self.data["metadata"]["training_mode"] = "private"
+        for key in ("analytical-estimate", None):
+            if key is None:
+                del self.data["metadata"]["accounting_source"]
+            result = self._check()
+            self.assertFalse(result.passed)
+            self.assertIn("opacus-rdp", str(result))
+
+    def test_unknown_training_mode_fails(self):
+        self.data["metadata"]["training_mode"] = "guess"
+        self.assertIn("training_mode", str(self._check().errors))
+
+    def test_missing_training_mode_warns_in_normal_mode(self):
+        del self.data["metadata"]["training_mode"], self.data["metadata"]["accounting_source"]
+        result = self._check()
+        self.assertTrue(result.passed)
+        self.assertIn("training_mode", str(result.warnings))
+
+    def test_missing_training_mode_fails_in_strict_mode(self):
+        del self.data["metadata"]["training_mode"], self.data["metadata"]["accounting_source"]
+        self.assertFalse(self._check(strict=True).passed)
+
+    def test_unknown_accounting_source_fails(self):
+        self.data["metadata"]["accounting_source"] = "guess"
+        self.assertIn("accounting_source", str(self._check().errors))
 
 
 if __name__ == "__main__":

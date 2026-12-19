@@ -115,6 +115,13 @@ class TestPrivacyAccountingRecord(unittest.TestCase):
 
 
 class TestDPTrainerMockMode(unittest.TestCase):
+    def test_privacy_budget_summary_reports_simulation_mode(self):
+        trainer = self._make_trainer()
+        trainer.step(batch=None)
+        summary = trainer.privacy_budget_spent()
+        self.assertEqual(summary["training_mode"], "simulation")
+        self.assertIn(summary["accounting_source"], ("opacus-rdp", "analytical-estimate"))
+
     def _make_trainer(self, **kwargs) -> DPTrainer:
         config = PrivacyConfig(
             target_epsilon=kwargs.pop("target_epsilon", 3.0),

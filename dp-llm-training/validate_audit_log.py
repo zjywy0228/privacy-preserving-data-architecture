@@ -25,6 +25,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+TRAINING_MODES = {"private", "simulation", "unspecified"}
+ACCOUNTING_SOURCES = {"opacus-rdp", "analytical-estimate"}
+
 # ---------------------------------------------------------------------------
 # Validation result
 # ---------------------------------------------------------------------------
@@ -151,6 +154,27 @@ def validate_log(path: str | Path, *, strict: bool = False) -> ValidationResult:
     if sample_rate is not None and sample_rate > 0.1:
         _advisory.append(
             f"metadata.sample_rate={sample_rate} is high (>0.1); privacy amplification benefit is reduced."
+        )
+
+    mode = meta.get("training_mode")
+    source = meta.get("accounting_source")
+    if "training_mode" not in meta:
+        _advisory.append("metadata.training_mode is not recorded; treat epsilon as an estimate.")
+    elif not isinstance(mode, str) or mode not in TRAINING_MODES:
+        result.errors.append(
+            f"metadata.training_mode: expected one of {sorted(TRAINING_MODES)}, got {mode!r}."
+        )
+    elif mode == "unspecified":
+        _advisory.append("metadata.training_mode is 'unspecified'; treat epsilon as an estimate.")
+    if "accounting_source" in meta and (
+        not isinstance(source, str) or source not in ACCOUNTING_SOURCES
+    ):
+        result.errors.append(
+            f"metadata.accounting_source: expected one of {sorted(ACCOUNTING_SOURCES)}, got {source!r}."
+        )
+    if mode == "private" and source != "opacus-rdp":
+        result.errors.append(
+            "metadata.accounting_source must be 'opacus-rdp' when training_mode is 'private'."
         )
 
     # 4. Log array

@@ -136,5 +136,23 @@ class TestBudgetExhaustedFlag(unittest.TestCase):
         self.assertEqual(acc.remaining_budget(), 0.0)
 
 
+class TestTrainingMode(unittest.TestCase):
+    def test_save_log_records_training_mode_and_source(self):
+        acc = _make_accountant()
+        acc.record_epoch(1, 100, 0.5)
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "audit.json")
+            acc.save_log(path)
+            with open(path, encoding="utf-8") as handle:
+                metadata = json.load(handle)["metadata"]
+        for values in (metadata, acc.summary()):
+            self.assertEqual(values["training_mode"], "unspecified")
+            self.assertEqual(values["accounting_source"], "analytical-estimate")
+
+    def test_invalid_training_mode_is_rejected(self):
+        with self.assertRaises(ValueError):
+            _make_accountant(training_mode="guess")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -211,7 +211,10 @@ class DPTrainer:
 
     def privacy_budget_spent(self) -> dict[str, Any]:
         """Return a summary of privacy budget consumed so far."""
-        return self.accounting.summary()
+        summary = dict(self.accounting.summary())
+        summary["training_mode"] = "simulation"
+        summary["accounting_source"] = "opacus-rdp" if OPACUS_AVAILABLE else "analytical-estimate"
+        return summary
 
     def should_stop(self) -> bool:
         """Return True when the target epsilon budget has been consumed."""

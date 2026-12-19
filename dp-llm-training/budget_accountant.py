@@ -91,13 +91,19 @@ class BudgetAccountant:
         sample_rate:      Fraction of dataset sampled per batch (batch_size / N).
     """
 
+    TRAINING_MODES = ("private", "simulation", "unspecified")
+
     def __init__(
         self,
         target_epsilon: float,
         target_delta: float,
         noise_multiplier: float,
         sample_rate: float,
+        training_mode: str = "unspecified",
     ) -> None:
+        if training_mode not in self.TRAINING_MODES:
+            raise ValueError(f"training_mode must be one of {self.TRAINING_MODES}")
+        self.training_mode = training_mode
         self.target_epsilon: float = target_epsilon
         self.target_delta: float = target_delta
         self.noise_multiplier: float = noise_multiplier
@@ -167,6 +173,8 @@ class BudgetAccountant:
             "target_delta": self.target_delta,
             "noise_multiplier": self.noise_multiplier,
             "sample_rate": self.sample_rate,
+            "training_mode": self.training_mode,
+            "accounting_source": "analytical-estimate",
             "cumulative_steps": self._cumulative_steps,
             "epsilon_spent": round(self._epsilon_spent, 6),
             "remaining_budget": round(self.remaining_budget(), 6),
@@ -194,6 +202,8 @@ class BudgetAccountant:
                 "target_delta": self.target_delta,
                 "noise_multiplier": self.noise_multiplier,
                 "sample_rate": self.sample_rate,
+                "training_mode": self.training_mode,
+                "accounting_source": "analytical-estimate",
             },
             "log": self._log,
         }
