@@ -170,3 +170,17 @@ Complete after the export is sent.
 - NIST SP 800-188 — De-Identification of Government Datasets
 - NIST Privacy Framework Core — CT.DM-P6 (data transmission controls)
 - ISO 27001 Annex A.8.12 — Data leakage prevention
+
+## Evidence record
+
+Complete one row per review and keep it with the study's approval records.
+
+| Field | Entry |
+|---|---|
+| Artifact reviewed (file, version, or commit) | |
+| Reviewer role | |
+| Decision (approve, approve with changes, reject) | |
+| Reason for the decision | |
+| Date (YYYY-MM-DD) | |
+| Where this record is retained | |
+| Retention period | |

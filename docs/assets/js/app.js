@@ -113,6 +113,7 @@ const NIST_COLS = [
   { key: 'nist_ai_rmf', label: 'NIST AI RMF'  },
   { key: 'nist_pf',     label: 'NIST PF'       },
   { key: 'nist_csf_2',  label: 'NIST CSF 2.0' },
+  { key: 'evidence_status', label: 'Evidence' },
 ];
 
 function renderNist(data) {
@@ -133,7 +134,7 @@ function renderNist(data) {
     }).join('')}</tr>
   </thead>`;
 
-  const tbody = `<tbody class="divide-y divide-slate-100">${sorted.slice(0, 15).map((row, i) =>
+  const tbody = `<tbody class="divide-y divide-slate-100">${sorted.map((row, i) =>
     `<tr class="${i % 2 === 0 ? 'bg-white' : 'bg-slate-50'} hover:bg-blue-50 transition-colors">
       ${NIST_COLS.map(c => `<td class="px-4 py-2.5 text-xs text-slate-700 font-mono">${esc(row[c.key] || '—')}</td>`).join('')}
     </tr>`

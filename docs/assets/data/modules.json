@@ -34,8 +34,8 @@
     "slug": "governance-templates",
     "purpose": "Data-minimization, access-control policy, derived-variable lineage, IRB-amendment, and pre-export review templates for institutions operating under HIPAA, GDPR Article 9, Sweden's Patientdatalag, and equivalent data-governance frameworks.",
     "lines_of_code": 74,
-    "test_count": 20,
-    "last_updated": "2026-10-06",
+    "test_count": 26,
+    "last_updated": "2026-12-18",
     "folder_url": "https://github.com/zjywy0228/privacy-preserving-data-architecture/tree/master/governance-templates",
     "status": "template"
   }

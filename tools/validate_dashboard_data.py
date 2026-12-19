@@ -188,6 +188,42 @@ def validate_leakage(data: object) -> list[str]:
     return errors
 
 
+NIST_KEYS = (
+    "pattern",
+    "module",
+    "nist_ai_rmf",
+    "nist_pf",
+    "nist_csf_2",
+    "evidence_status",
+    "evidence_path",
+)
+
+
+def validate_nist(data: object) -> list[str]:
+    """Check the mapping fields used by the sortable dashboard."""
+    if not isinstance(data, list) or not data:
+        return ["nist: a non-empty list is required"]
+    errors = []
+    for i, item in enumerate(data):
+        if not isinstance(item, dict):
+            errors.append(f"nist[{i}]: object required")
+            continue
+        for key in NIST_KEYS:
+            value = item.get(key)
+            if not isinstance(value, str):
+                errors.append(f"nist[{i}].{key}: string required")
+            elif key in ("pattern", "module") and not value.strip():
+                errors.append(f"nist[{i}].{key}: non-empty string required")
+            elif key == "evidence_status" and value not in (
+                "tested",
+                "implemented",
+                "design",
+                "planned",
+            ):
+                errors.append(f"nist[{i}].evidence_status: unknown status")
+    return errors
+
+
 def validate_directory(data_dir: Path) -> list[str]:
     """Validate every published dashboard-data file in `data_dir`."""
     validators: list[tuple[str, Callable[[object], list[str]]]] = [
@@ -195,6 +231,8 @@ def validate_directory(data_dir: Path) -> list[str]:
         ("leakage-results.json", validate_leakage),
     ]
     errors: list[str] = []
+    if (data_dir / "nist-mapping.json").exists():
+        validators.append(("nist-mapping.json", validate_nist))
     for name, validator in validators:
         path = data_dir / name
         if not path.exists():

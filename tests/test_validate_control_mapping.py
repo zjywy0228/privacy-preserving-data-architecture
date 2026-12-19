@@ -10,7 +10,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(REPO_ROOT / "tools"))
 
-from validate_control_mapping import main, validate, write_json_report  # noqa: E402
+from validate_control_mapping import DEFAULT_CSV, main, validate, write_json_report  # noqa: E402
 
 FIELDNAMES = [
     "pattern",
@@ -130,3 +130,51 @@ def test_repository_mapping_rows_match_header_width() -> None:
             assert len(row) == len(header), (
                 f"line {line_number} has {len(row)} fields, expected {len(header)}"
             )
+
+
+def _write_evidence_csv(path: Path, status: str, evidence_path: str) -> None:
+    _write_csv(path)
+    with path.open(encoding="utf-8", newline="") as handle:
+        row = next(csv.DictReader(handle))
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(
+            handle, fieldnames=FIELDNAMES + ["evidence_status", "evidence_path"]
+        )
+        writer.writeheader()
+        writer.writerow(dict(row, evidence_status=status, evidence_path=evidence_path))
+
+
+def test_tested_row_with_existing_test_file_passes(tmp_path: Path) -> None:
+    path = tmp_path / "mapping.csv"
+    _write_evidence_csv(path, "tested", "tests/test_dp_trainer.py")
+    assert validate(path, min_rows=1, require_evidence=True).ok
+
+
+def test_unknown_evidence_status_fails(tmp_path: Path) -> None:
+    path = tmp_path / "mapping.csv"
+    _write_evidence_csv(path, "verified", "README.md")
+    assert any(e.column == "evidence_status" for e in validate(path, 1, True).errors)
+
+
+def test_tested_row_outside_tests_fails(tmp_path: Path) -> None:
+    path = tmp_path / "mapping.csv"
+    for evidence in ("README.md", "tests/../README.md"):
+        _write_evidence_csv(path, "tested", evidence)
+        assert any("tests/" in e.message for e in validate(path, 1, True).errors)
+
+
+def test_missing_evidence_path_fails(tmp_path: Path) -> None:
+    path = tmp_path / "mapping.csv"
+    for evidence in ("", "docs/nonexistent-evidence.md"):
+        _write_evidence_csv(path, "design", evidence)
+        assert any(e.column == "evidence_path" for e in validate(path, 1, True).errors)
+
+
+def test_require_evidence_rejects_missing_columns(tmp_path: Path) -> None:
+    path = tmp_path / "mapping.csv"
+    _write_csv(path)
+    assert any(e.column == "header" for e in validate(path, 1, True).errors)
+
+
+def test_repository_mapping_has_evidence_for_every_row() -> None:
+    assert validate(DEFAULT_CSV, min_rows=46, require_evidence=True).ok

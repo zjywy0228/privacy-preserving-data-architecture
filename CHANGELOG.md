@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Added evidence references for each control, a sortable dashboard generated from the CSV, CI checks for both files, and evidence records in two governance templates.
+
 - Added an Opacus private-training mode with per-sample clipping, Gaussian noise, an attached RDP accountant, a pre-step budget guard, and an audit-log export.
 
 - Added split-role stage timings (encrypt, evaluate, decrypt) to the benchmark report.
