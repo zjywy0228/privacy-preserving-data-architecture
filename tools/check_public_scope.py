@@ -1,4 +1,4 @@
-"""Reject private-case terminology from tracked public-repository text."""
+"""Check tracked files for local paths and private key headers."""
 
 from __future__ import annotations
 
@@ -7,33 +7,9 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-TEXT_SUFFIXES = {
-    ".bib",
-    ".css",
-    ".csv",
-    ".html",
-    ".js",
-    ".json",
-    ".md",
-    ".py",
-    ".svg",
-    ".toml",
-    ".ts",
-    ".tsx",
-    ".txt",
-    ".yaml",
-    ".yml",
-}
-
-# Split these literals so the guard can scan its own source.
-DISALLOWED_TERMS = (
-    "n" + "iw",
-    "u" + "scis",
-    "eb" + "-2",
-    "national interest" + " waiver",
-    "request for" + " evidence",
-    "immigra" + "tion",
-)
+# Check every tracked path, including binary assets.
+LOCAL_PATHS = (".tmp/", ".claude/", "artifacts/", "planning/previews/", "planning/status.md")
+DISALLOWED_TERMS = ("-----begin " + "private key-----", "-----begin " + "openssh private key-----")
 
 
 @dataclass(frozen=True)
@@ -43,8 +19,8 @@ class ScopeHit:
     term: str
 
 
-def tracked_text_files(repository: Path) -> list[Path]:
-    """Return tracked files whose suffix indicates reviewable text."""
+def tracked_files(repository: Path) -> list[Path]:
+    """Return tracked files including extensionless files."""
     completed = subprocess.run(
         ["git", "ls-files", "-z"],
         cwd=repository,
@@ -52,9 +28,7 @@ def tracked_text_files(repository: Path) -> list[Path]:
         capture_output=True,
     )
     paths = completed.stdout.decode("utf-8").split("\0")
-    return [
-        repository / path for path in paths if path and Path(path).suffix.lower() in TEXT_SUFFIXES
-    ]
+    return [repository / path for path in paths if path]
 
 
 def scan_paths(paths: list[Path], repository: Path) -> list[ScopeHit]:
@@ -63,10 +37,13 @@ def scan_paths(paths: list[Path], repository: Path) -> list[ScopeHit]:
     for path in paths:
         relative = path.relative_to(repository).as_posix()
         relative_lower = relative.lower()
-        for term in DISALLOWED_TERMS:
-            if term in relative_lower:
-                hits.append(ScopeHit(relative, 0, term))
-
+        if relative_lower.startswith(LOCAL_PATHS) or any(
+            part == ".env" or part.startswith(".env.") for part in relative_lower.split("/")
+        ):
+            hits.append(ScopeHit(relative, 0, "local file"))
+        if path.is_symlink() or not path.is_file():
+            hits.append(ScopeHit(relative, 0, "unsupported entry"))
+            continue
         try:
             lines = path.read_text(encoding="utf-8").splitlines()
         except UnicodeDecodeError:
@@ -81,14 +58,14 @@ def scan_paths(paths: list[Path], repository: Path) -> list[ScopeHit]:
 
 def main() -> int:
     repository = Path(__file__).resolve().parent.parent
-    hits = scan_paths(tracked_text_files(repository), repository)
+    hits = scan_paths(tracked_files(repository), repository)
     if not hits:
-        print("OK    tracked public text contains no private-case terminology.")
+        print("OK    checked tracked paths and key headers.")
         return 0
 
     for hit in hits:
         location = f"{hit.path}:{hit.line}" if hit.line else hit.path
-        print(f"ERROR {location}: disallowed public-scope term {hit.term!r}", file=sys.stderr)
+        print(f"ERROR {location}: publication check {hit.term!r}", file=sys.stderr)
     print(f"FAIL  found {len(hits)} public-scope violation(s).", file=sys.stderr)
     return 1
 

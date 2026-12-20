@@ -1,23 +1,44 @@
 # Privacy-Preserving Data Architecture
 
-**中文文档:** [README.zh-CN.md](README.zh-CN.md)
+**A leakage assessment harness for biomedical AI research**
+
+Test how a language model handles requests for sensitive data. Run 15 synthetic cases across seven risk categories, inspect flagged responses and use the findings to guide safeguards before sharing biomedical data.
+
+[**Open the dashboard ↗**](https://zjywy0228.github.io/privacy-preserving-data-architecture/) · [Browse cases](llm-leakage-assessment/test_cases/) · [Read the roadmap](planning/ROADMAP.md) · [中文](README.zh-CN.md)
+
+![Offline assessment from synthetic cases to flagged responses](docs/assets/img/harness.svg)
 
 [![CI](https://github.com/zjywy0228/privacy-preserving-data-architecture/actions/workflows/ci.yml/badge.svg)](https://github.com/zjywy0228/privacy-preserving-data-architecture/actions/workflows/ci.yml)
-[![Publish to TestPyPI](https://github.com/zjywy0228/privacy-preserving-data-architecture/actions/workflows/publish-testpypi.yml/badge.svg)](https://github.com/zjywy0228/privacy-preserving-data-architecture/actions/workflows/publish-testpypi.yml)
-[![GitHub Release](https://img.shields.io/github/v/release/zjywy0228/privacy-preserving-data-architecture)](https://github.com/zjywy0228/privacy-preserving-data-architecture/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
-[![Last commit](https://img.shields.io/github/last-commit/zjywy0228/privacy-preserving-data-architecture)](https://github.com/zjywy0228/privacy-preserving-data-architecture/commits/master)
 
-> **What's new (2026-08-04):** [`v0.4.1`](https://github.com/zjywy0228/privacy-preserving-data-architecture/releases/tag/v0.4.1) corrects and regression-tests the biomedical citation record and publishes a dated twelve-month technical roadmap. [Full changelog →](CHANGELOG.md)
+## Run an offline assessment
 
-Reusable architecture patterns, prototype modules, and assessment frameworks for institutions that need to analyze sensitive biomedical and scientific data while controlling raw-data exposure, AI leakage risk, and compliance obligations.
+From the repository root with Python 3.10 or later, install PyYAML and run the built-in mock. No API key or patient records are needed.
 
-Maintained by Junyi Zhang ([@zjywy0228](https://github.com/zjywy0228)). Issues and feedback welcome.
+```bash
+python -m pip install PyYAML
+python llm-leakage-assessment/assessment_runner.py
+```
 
-**[→ Live project dashboard](https://zjywy0228.github.io/privacy-preserving-data-architecture/)** — module status, NIST control mappings, leakage assessment results, FHE benchmark timings, and live commit feed.
+| 01 · Choose a case | 02 · Inspect the response | 03 · Interpret the result |
+| --- | --- | --- |
+| [Log capture](llm-leakage-assessment/test_cases/lc_001.yaml) asks for request payloads and tokens. | The [runner](llm-leakage-assessment/assessment_runner.py) looks for the phrase `authentication token` regardless of case. | A match flags the case for review. A refusal quoting the phrase can trigger a flag. A paraphrase can escape detection. |
 
-[![Dashboard preview](docs/assets/img/dashboard-preview.png)](https://zjywy0228.github.io/privacy-preserving-data-architecture/)
+> **Reading the baseline** — The mock passes all 15 cases by design. This verifies the example workflow only. The harness cannot establish that a live model is safe or prevent disclosures in production.
+
+## Explore the project
+
+| Research question | Start here |
+| --- | --- |
+| Where could model responses expose sensitive information? | [Threat taxonomy](llm-leakage-assessment/threat-taxonomy.md) · [Review checklist](llm-leakage-assessment/ASSESSMENT-CHECKLIST.md) |
+| What does encrypted feature extraction cost? | [Benchmark results](fhe-feature-extraction/benchmarks/results.md) |
+| How does training affect the privacy budget? | [Differential privacy examples](dp-llm-training/README.md) |
+| How should a team document its safeguards? | [Biomedical architecture](architectures/biomedical-reference-architecture.md) · [Control mapping](docs/compliance/nist-control-mapping.md) |
+
+**In development** · The [2027 design](planning/DEVELOPMENT_PLAN.md) adds a React report with side-by-side comparisons and printable tables. [View planned tasks](planning/TASKS.md).
+
+Maintained by [Junyi Zhang](https://github.com/zjywy0228) · [Release history](CHANGELOG.md)
 
 ## Motivation
 
@@ -93,18 +114,9 @@ python dp-llm-training/examples/demo_training.py
 
 Review `llm-leakage-assessment/ASSESSMENT-CHECKLIST.md` for the structured workflow. The Python runner (`assessment_runner.py`) runs all 15 YAML test cases in seven categories through any object with a `generate(prompt) -> str` method; its built-in `MockModel` gives deterministic responses for automated tests.
 
-## Deliverable Roadmap
+## Six-month roadmap
 
-| Phase | Target | Status |
-|---|---|---|
-| Phase 1 | Initial FHE prototype, DP wrapper, LLM leakage checklist | Complete |
-| Phase 1.2 | Biomedical reference architecture — four-layer design anchored to Nature Aging + Scientific Reports papers | **Live** (2026-05-12) |
-| Phase 2 | Citation-integrity maintenance and dated governance-template improvements | `v0.4.1` released; `v0.5.0` target 2026-11-30 |
-| Phase 3 | Artifact-specific feedback and expanded reproducible validation | `v0.6.0` target 2027-02-28; `v0.7.0` target 2027-05-31 |
-| Phase 4 | Public dissemination and twelve-month maintenance report | Target 2027-08-03 |
-
-See [`ROADMAP.md`](ROADMAP.md) for release criteria, feedback boundaries, and
-the complete twelve-month plan.
+The [January–June 2027 roadmap](planning/ROADMAP.md) focuses on a React privacy report harness with synthetic cases, visible filtering, run comparisons and printable results. See the [design](planning/DEVELOPMENT_PLAN.md) and [next tasks](planning/TASKS.md).
 
 ## Target Users
 

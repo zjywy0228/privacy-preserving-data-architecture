@@ -7,9 +7,20 @@
 
 > **English README:** [README.md](README.md)
 
-> **最新版本（2026-08-04）：** [`v0.4.1`](https://github.com/zjywy0228/privacy-preserving-data-architecture/releases/tag/v0.4.1) 更正生物医学引用记录并为其增加回归测试，同时发布带日期的十二个月技术路线图。[完整更新日志 →](CHANGELOG.md)
+**面向生物医学研究的语言模型数据泄露评估工具**
 
-面向需要在控制原始数据暴露、人工智能泄露风险和合规义务的同时分析敏感生物医学与科学数据的机构，提供可复用的架构模式、原型模块和评估框架。
+使用 7 类风险中的 15 个合成测试用例，检查模型回答是否包含预设的泄露信号。可在本地运行，无需 API 密钥或真实患者数据。
+
+```bash
+python -m pip install PyYAML
+python llm-leakage-assessment/assessment_runner.py
+```
+
+模拟模型按设计通过全部 15 个用例。结果仅用于验证评估流程。关键词匹配可能误报或漏报，无法证明真实模型的安全性，也不能阻止生产环境中的数据泄露。
+
+![离线评估流程](docs/assets/img/harness.svg)
+
+[查看用例](llm-leakage-assessment/test_cases/) · [开发路线图](planning/ROADMAP.md) · [报告设计](planning/DEVELOPMENT_PLAN.md)
 
 由 Junyi Zhang（[@zjywy0228](https://github.com/zjywy0228)）维护。欢迎提交 Issue 和反馈。
 
@@ -113,7 +124,7 @@ jupyter notebook examples/end-to-end-clinical-data-flow.ipynb
 
 ## 公开路线图
 
-未来十二个月的版本目标、治理模板改进、具体工件反馈流程、可复现验证和公开传播计划见 [`ROADMAP.md`](ROADMAP.md)。所有里程碑均可使用公开、合成或去标识化数据完成，不依赖机构患者数据访问。
+[2027 年 1 月至 6 月路线图](planning/ROADMAP.md)聚焦于 React 隐私评估与报告工具，计划通过合成案例展示过滤过程、运行对比和可打印的结果表。详见[设计方案](planning/DEVELOPMENT_PLAN.md)和[近期任务](planning/TASKS.md)。
 
 ---
 
