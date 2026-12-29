@@ -16,7 +16,12 @@ artifacts/
 .venv/
 node_modules/
 
-# Private planning / handoff folders (never commit)
+# Local workspace and generated previews
+/.tmp/
+/.claude/
+.env.*
+/planning/STATUS.md
+/planning/previews/
 repo-weekly-handoff-*/
 repo-weekly-handoff-*.zip
 fhe-feature-extraction/benchmarks/benchmark_results.json

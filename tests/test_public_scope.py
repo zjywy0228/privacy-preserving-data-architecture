@@ -18,9 +18,9 @@ def test_safe_public_text_passes(tmp_path: Path) -> None:
     assert scan_paths([document], tmp_path) == []
 
 
-def test_private_case_term_is_reported_with_line_number(tmp_path: Path) -> None:
+def test_key_header_is_reported_with_line_number(tmp_path: Path) -> None:
     document = tmp_path / "notes.md"
-    blocked = "u" + "scis"
+    blocked = "-----begin " + "private key-----"
     document.write_text(f"public line\n{blocked} material\n", encoding="utf-8")
 
     hits = scan_paths([document], tmp_path)
@@ -31,10 +31,10 @@ def test_private_case_term_is_reported_with_line_number(tmp_path: Path) -> None:
     assert hits[0].term == blocked
 
 
-def test_private_case_term_in_path_is_reported(tmp_path: Path) -> None:
-    blocked = "n" + "iw"
-    document = tmp_path / f"{blocked}-notes.md"
-    document.write_text("technical content\n", encoding="utf-8")
+def test_local_path_is_reported(tmp_path: Path) -> None:
+    document = tmp_path / ".tmp" / "preview.png"
+    document.parent.mkdir()
+    document.write_bytes(b"\xff")
 
     hits = scan_paths([document], tmp_path)
 

@@ -5,22 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Privacy-Preserving Data Architecture</title>
   <meta name="description"
-        content="Reusable architecture patterns and prototype modules for analyzing sensitive biomedical and scientific data while controlling raw-data exposure, AI leakage, and compliance obligations." />
+        content="Explore a biomedical AI leakage assessment harness with 15 synthetic cases, privacy benchmarks and control mappings." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="assets/css/custom.css" />
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased">
 
   <!-- ── Header ──────────────────────────────────────────────────────────── -->
-  <header class="border-b bg-white shadow-sm">
+  <header class="border-b border-t-4 border-t-teal-600 bg-gradient-to-br from-white via-white to-teal-50 shadow-sm">
     <div class="mx-auto max-w-6xl px-6 py-8">
-      <h1 class="text-3xl font-semibold tracking-tight text-slate-900">
+      <p class="mb-3 text-xs font-bold uppercase tracking-widest text-teal-700">Biomedical AI &nbsp; / &nbsp; Leakage assessment harness</p>
+      <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900">
         Privacy-Preserving Data Architecture
       </h1>
       <p class="mt-2 max-w-2xl text-slate-600">
-        Reusable patterns and prototype modules for institutions analyzing sensitive
-        biomedical and scientific data while controlling raw-data exposure, AI leakage,
-        and compliance obligations.
+        Run 15 synthetic cases across seven risk categories with the offline harness. Explore the dashboard for examples of how to review potential disclosures in biomedical AI workflows.
+      </p>
+      <div class="mt-5 flex flex-wrap gap-3 text-sm font-semibold">
+        <a class="rounded-lg bg-teal-700 px-4 py-3 text-white hover:bg-teal-800" href="#leakage">Explore the sample chart ↓</a>
+        <a class="rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-800 hover:bg-slate-50" href="https://github.com/zjywy0228/privacy-preserving-data-architecture#run-an-offline-assessment">Run the offline example ↗</a>
+      </div>
+      <p class="mt-3 text-sm text-slate-600">
+        The chart uses illustrative data separate from the offline mock run. Neither establishes the safety of a deployed model.
       </p>
       <p class="mt-2 text-sm text-slate-500">
         Maintained by Junyi Zhang

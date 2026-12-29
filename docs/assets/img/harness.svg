@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="216" viewBox="0 0 1040 216" role="img" aria-labelledby="title desc">
+  <title id="title">Biomedical AI · Offline assessment</title>
+  <desc id="desc">Fifteen synthetic cases run through a mock model. A text check flags responses for review across seven risk categories.</desc>
+  <defs>
+    <linearGradient id="bg"><stop stop-color="#0c1933"/><stop offset="1" stop-color="#093c48"/></linearGradient>
+    <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#77eada" opacity=".14"/></pattern>
+  </defs>
+  <rect width="1040" height="216" rx="18" fill="url(#bg)"/>
+  <rect x="681" width="359" height="216" rx="18" fill="url(#dots)"/>
+  <g font-family="Arial, sans-serif">
+    <g font-size="14" font-weight="bold" letter-spacing="2" fill="#75ead3">
+      <text x="37" y="43">BIOMEDICAL AI</text>
+      <text x="1001" y="43" text-anchor="end">OFFLINE ASSESSMENT</text>
+    </g>
+    <path stroke="#517384" d="M38 82H999" stroke-width="2"/>
+    <g fill="#0d293c" stroke="#6fead3" stroke-width="3">
+      <circle cx="45" cy="82" r="8"/><circle cx="376" cy="82" r="8"/><circle cx="710" cy="82" r="8"/>
+    </g>
+    <g fill="white" font-size="28" font-weight="bold">
+      <text x="36" y="136">15 synthetic cases</text>
+      <text x="367" y="136">Mock responses</text>
+      <text x="701" y="136">Review flags</text>
+    </g>
+    <g fill="#c2dce5" font-size="19">
+      <text x="37" y="173">7 leakage categories</text>
+      <text x="368" y="173">No live model required</text>
+      <text x="702" y="173">Inspect matching phrases</text>
+    </g>
+  </g>
+</svg>

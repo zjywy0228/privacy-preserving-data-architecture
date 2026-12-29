@@ -49,8 +49,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Extended citation regression tests to cover both biomedical application
   papers, superseded DOI metadata, placeholder author lists, and the published
   author-role boundary.
-- Added a continuous-integration guard that prevents private-case terminology
-  from entering tracked public-repository text.
+- Added a continuous-integration guard for public repository content.
 
 ### Changed
 
