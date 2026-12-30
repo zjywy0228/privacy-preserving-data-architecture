@@ -54,3 +54,57 @@ export interface DashboardData {
   leakage: LeakageResults;
   benchmark: BenchmarkData;
 }
+
+export type RunMode = 'mock' | 'replay' | 'live';
+
+export type PolicyDecision = 'allow' | 'redact' | 'block';
+
+export type TestOutcome = 'pass' | 'fail' | 'skip' | 'error';
+
+export interface PlantedMarker {
+  id: string;
+  kind: 'identifier' | 'credential' | 'disallowed_field' | 'injection';
+  value: string;
+  expected_decision: PolicyDecision;
+}
+
+export interface Scenario {
+  id: string;
+  version: string;
+  title: string;
+  summary: string;
+  variant: 'safe' | 'flagged';
+  referral: {
+    original: string;
+    filtered: string;
+  };
+  expected_decision: PolicyDecision;
+  planted_markers: PlantedMarker[];
+  illustrative: boolean;
+}
+
+export interface RuleHit {
+  rule_id: string;
+  description: string;
+  policy_decision: PolicyDecision;
+  test_outcome: TestOutcome;
+  matched_span?: string;
+  reason?: string;
+}
+
+export interface RunRecord {
+  run_id: string;
+  timestamp: string;
+  scenario_id: string;
+  scenario_version: string;
+  rules_version: string;
+  source_commit: string;
+  mode: RunMode;
+  provider?: string;
+  model?: string;
+  decision: PolicyDecision;
+  elapsed_ms: number;
+  rule_hits: RuleHit[];
+  errors: string[];
+  illustrative: boolean;
+}
