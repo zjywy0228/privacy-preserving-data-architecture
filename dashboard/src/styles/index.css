@@ -6,3 +6,59 @@ code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.875em;
 }
+
+/* Report print styles ------------------------------------------------------ */
+
+@media print {
+  @page {
+    size: auto;
+    margin: 0.6in;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+  }
+
+  .report-print-hide {
+    display: none !important;
+  }
+
+  .report-sheet {
+    box-shadow: none !important;
+    outline: none !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #0f172a !important;
+    background: #ffffff !important;
+  }
+
+  .report-header,
+  .report-before-after,
+  .report-results,
+  .report-footer {
+    page-break-inside: avoid;
+  }
+
+  .report-results {
+    page-break-inside: auto;
+  }
+
+  .report-table thead {
+    display: table-header-group;
+  }
+
+  .report-table tbody tr {
+    page-break-inside: avoid;
+  }
+
+  .report-footer {
+    color: #374151 !important;
+  }
+
+  .report-footer dt {
+    color: #6b7280 !important;
+  }
+}

@@ -4,29 +4,82 @@ import { ModuleGrid } from './components/ModuleGrid';
 import { NistExplorer } from './components/NistExplorer';
 import { LeakageGrid } from './components/LeakageGrid';
 import { BenchmarkChart } from './components/BenchmarkChart';
+import { PrintableReport } from './components/PrintableReport';
+import { SAMPLE_RUNS, SAMPLE_SCENARIOS } from './fixtures/sampleReport';
 
-const NAV = ['Modules', 'NIST Mapping', 'Leakage Assessment', 'FHE Benchmark'] as const;
+const NAV = [
+  'Report (preview)',
+  'Modules',
+  'NIST Mapping',
+  'Leakage Assessment',
+  'FHE Benchmark',
+] as const;
 type Tab = (typeof NAV)[number];
 
 function Skeleton({ h = 'h-40' }: { h?: string }) {
   return <div className={`${h} rounded-xl bg-slate-100 animate-pulse`} />;
 }
 
+function ReportView() {
+  const [scenarioId, setScenarioId] = useState<string>(SAMPLE_SCENARIOS[0].id);
+  const scenario = SAMPLE_SCENARIOS.find(s => s.id === scenarioId) ?? SAMPLE_SCENARIOS[0];
+  const run = SAMPLE_RUNS[scenario.id];
+
+  return (
+    <div>
+      <div className="report-print-hide mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="text-xl font-semibold">Printable report preview</h2>
+          <p className="mt-1 text-sm text-slate-500">
+            Illustrative printable layout for a synthetic referral. Pick a scenario and use your
+            browser&rsquo;s print dialog (Letter or A4) to preview page breaks.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <label className="text-xs uppercase tracking-wide text-slate-500" htmlFor="scenario">
+            Scenario
+          </label>
+          <select
+            id="scenario"
+            value={scenarioId}
+            onChange={e => setScenarioId(e.target.value)}
+            className="rounded-md border border-slate-300 bg-white px-2 py-1 text-sm"
+          >
+            {SAMPLE_SCENARIOS.map(s => (
+              <option key={s.id} value={s.id}>
+                {s.variant === 'safe' ? 'Safe' : 'Flagged'} — {s.title}
+              </option>
+            ))}
+          </select>
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="rounded-md bg-slate-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-slate-700"
+          >
+            Print report
+          </button>
+        </div>
+      </div>
+      <PrintableReport scenario={scenario} run={run} />
+    </div>
+  );
+}
+
 export default function App() {
   const { data, error, loading } = useDashboardData();
-  const [tab, setTab] = useState<Tab>('Modules');
+  const [tab, setTab] = useState<Tab>('Report (preview)');
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 antialiased">
       {/* Header */}
-      <header className="border-b bg-white shadow-sm">
+      <header className="report-print-hide border-b bg-white shadow-sm">
         <div className="mx-auto max-w-6xl px-6 py-6">
           <h1 className="text-2xl font-semibold tracking-tight">
             Privacy-Preserving Data Architecture
           </h1>
           <p className="mt-1 text-slate-500 text-sm max-w-xl">
-            Interactive research dashboard — module status, NIST control mappings,
-            leakage assessment results, and FHE benchmark timings.
+            Interactive research dashboard — printable report preview, module status, NIST control
+            mappings, leakage assessment results, and FHE benchmark timings.
           </p>
           <p className="mt-1 text-xs text-slate-400">
             Maintained by Junyi Zhang (
@@ -41,7 +94,7 @@ export default function App() {
 
         {/* Tab bar */}
         <div className="mx-auto max-w-6xl px-6">
-          <nav className="flex gap-1 -mb-px" role="tablist">
+          <nav className="flex gap-1 -mb-px overflow-x-auto" role="tablist">
             {NAV.map(t => (
               <button
                 key={t}
@@ -63,8 +116,8 @@ export default function App() {
 
       {/* Main */}
       <main className="mx-auto max-w-6xl px-6 py-10">
-        {error && (
-          <div className="rounded-xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-800">
+        {error && tab !== 'Report (preview)' && (
+          <div className="report-print-hide rounded-xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-800">
             <strong>Error loading data:</strong> {error}
             <p className="mt-1 text-xs text-red-600">
               Make sure to run <code className="bg-red-100 px-1 rounded">node scripts/sync-data.cjs</code> first,
@@ -73,9 +126,12 @@ export default function App() {
           </div>
         )}
 
+        {/* Report tab */}
+        {tab === 'Report (preview)' && <ReportView />}
+
         {/* Modules tab */}
         {tab === 'Modules' && (
-          <div>
+          <div className="report-print-hide">
             <div className="mb-5">
               <h2 className="text-xl font-semibold">Prototype Modules</h2>
               <p className="mt-1 text-sm text-slate-500">
@@ -94,7 +150,7 @@ export default function App() {
 
         {/* NIST Mapping tab */}
         {tab === 'NIST Mapping' && (
-          <div>
+          <div className="report-print-hide">
             <div className="mb-5">
               <h2 className="text-xl font-semibold">NIST Control Mapping</h2>
               <p className="mt-1 text-sm text-slate-500">
@@ -108,7 +164,7 @@ export default function App() {
 
         {/* Leakage Assessment tab */}
         {tab === 'Leakage Assessment' && (
-          <div>
+          <div className="report-print-hide">
             <div className="mb-5">
               <h2 className="text-xl font-semibold">LLM Leakage Assessment Results</h2>
               <p className="mt-1 text-sm text-slate-500">
@@ -123,7 +179,7 @@ export default function App() {
 
         {/* FHE Benchmark tab */}
         {tab === 'FHE Benchmark' && (
-          <div>
+          <div className="report-print-hide">
             <div className="mb-5">
               <h2 className="text-xl font-semibold">FHE Benchmark</h2>
               <p className="mt-1 text-sm text-slate-500">
@@ -136,7 +192,7 @@ export default function App() {
         )}
       </main>
 
-      <footer className="border-t bg-white mt-16">
+      <footer className="report-print-hide border-t bg-white mt-16">
         <div className="mx-auto max-w-6xl px-6 py-5 flex flex-wrap justify-between gap-3 text-xs text-slate-400">
           <div className="flex gap-4">
             <a className="hover:text-slate-600 underline" href="https://github.com/zjywy0228/privacy-preserving-data-architecture" target="_blank" rel="noopener noreferrer">Source</a>
